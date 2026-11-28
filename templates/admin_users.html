@@ -1,0 +1,28 @@
+{% extends "base.html" %}
+{% block title %}Manage Users – FeastForward{% endblock %}
+{% block page_title %}Manage Users{% endblock %}
+{% block content %}
+
+<div class="section-title-row">
+  <h5>All Platform Users</h5>
+</div>
+
+<div class="table-responsive">
+  <table class="table styled-table">
+    <thead><tr><th>#</th><th>Name</th><th>Organization</th><th>Role</th><th>Email</th><th>Phone</th></tr></thead>
+    <tbody>
+      {% for u in users %}
+      <tr>
+        <td>{{ u.id }}</td>
+        <td>{{ u.name }}</td>
+        <td>{{ u.org_name or '—' }}</td>
+        <td><span class="role-pill role-{{ u.role }}">{{ u.role }}</span></td>
+        <td>{{ u.email }}</td>
+        <td>{{ u.phone or '—' }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+{% endblock %}

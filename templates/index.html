@@ -1,0 +1,158 @@
+{% extends "base.html" %}
+{% block title %}FeastForward – Smart Food Waste Management{% endblock %}
+{% block public_content %}
+
+<nav class="navbar navbar-expand-lg public-navbar sticky-top">
+  <div class="container">
+    <a class="navbar-brand" href="{{ url_for('index') }}"><i class="fa-solid fa-leaf"></i> FeastForward</a>
+    <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu">
+      <span class="navbar-toggler-icon"></span>
+    </button>
+    <div class="collapse navbar-collapse" id="navMenu">
+      <ul class="navbar-nav ms-auto align-items-lg-center gap-lg-3">
+        <li class="nav-item"><a class="nav-link" href="#how-it-works">How It Works</a></li>
+        <li class="nav-item"><a class="nav-link" href="#impact">Impact</a></li>
+        <li class="nav-item"><a class="nav-link" href="#sdg">SDG Alignment</a></li>
+        <li class="nav-item"><a class="btn btn-outline-success ms-lg-2" href="{{ url_for('login') }}">Login</a></li>
+      </ul>
+    </div>
+  </div>
+</nav>
+
+<section class="hero">
+  <div class="container hero-inner">
+    <div class="hero-text">
+      <span class="eyebrow">PREVENT • REDISTRIBUTE • REUSE • RECOVER</span>
+      <h1>Turn Food Waste Into <span class="highlight">Food, Resources &amp; Energy</span></h1>
+      <p class="lead">FeastForward connects food providers with NGOs, reuse partners and waste-recovery facilities to build a smarter zero-waste food system.</p>
+      <div class="hero-actions">
+        <a href="{{ url_for('login') }}" class="btn btn-success btn-lg">Get Started</a>
+        <a href="#how-it-works" class="btn btn-outline-dark btn-lg">Explore Platform</a>
+      </div>
+      <div class="hero-stats">
+        <div><strong>4-Stage</strong><span>Zero-Waste Strategy</span></div>
+        <div><strong>5</strong><span>Role-Based Portals</span></div>
+        <div><strong>Live</strong><span>Smart Waste Alerts</span></div>
+      </div>
+    </div>
+    <div class="hero-visual">
+      <div class="hero-card card1"><i class="fa-solid fa-bowl-food"></i><p>Surplus Listed</p><h4>15 kg</h4></div>
+      <div class="hero-card card2"><i class="fa-solid fa-hand-holding-heart"></i><p>Meals Supported</p><h4>~38</h4></div>
+      <div class="hero-card card3"><i class="fa-solid fa-bolt"></i><p>Biogas Potential</p><h4>2.4 m³</h4></div>
+    </div>
+  </div>
+</section>
+
+<section id="how-it-works" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">HOW IT WORKS</span>
+      <h2>A Simple Four-Step Zero-Waste Flow</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">01</span>
+          <i class="fa-solid fa-chart-line step-icon"></i>
+          <h5>Prevent</h5>
+          <p>Identify waste patterns and reduce overproduction using historical data.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">02</span>
+          <i class="fa-solid fa-people-carry-box step-icon"></i>
+          <h5>Redistribute</h5>
+          <p>Connect edible surplus food with NGOs, trusts and volunteers.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">03</span>
+          <i class="fa-solid fa-seedling step-icon"></i>
+          <h5>Reuse</h5>
+          <p>Connect suitable scraps like peels with farmers and animal shelters.</p>
+        </div>
+      </div>
+      <div class="col-md-6 col-lg-3">
+        <div class="step-card">
+          <span class="step-number">04</span>
+          <i class="fa-solid fa-recycle step-icon"></i>
+          <h5>Recover</h5>
+          <p>Send unavoidable waste for responsible collection and biogas recovery.</p>
+        </div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="impact" class="section section-alt">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">PLATFORM MODULES</span>
+      <h2>Built for Every Stakeholder</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card"><i class="fa-solid fa-utensils"></i><h5>Food Providers</h5><p>Restaurants, hotels and canteens list surplus, log waste and get smart alerts.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card"><i class="fa-solid fa-hand-holding-heart"></i><h5>NGOs &amp; Volunteers</h5><p>Browse, search and claim available edible food nearby in real time.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card"><i class="fa-solid fa-tractor"></i><h5>Farmers &amp; Shelters</h5><p>Access vegetable peels and kitchen scraps suited for farms and animals.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card"><i class="fa-solid fa-truck-fast"></i><h5>Collection Partners</h5><p>Accept, schedule and track pickups destined for biogas recovery.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card"><i class="fa-solid fa-user-shield"></i><h5>Admin Console</h5><p>Monitor users, listings, pickups and platform-wide statistics.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="feature-card"><i class="fa-solid fa-chart-pie"></i><h5>Impact Dashboard</h5><p>See meals supported, waste diverted, and estimated biogas potential.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section id="sdg" class="section">
+  <div class="container">
+    <div class="section-heading">
+      <span class="eyebrow">SDG ALIGNMENT</span>
+      <h2>Supporting the UN Sustainable Development Goals</h2>
+    </div>
+    <div class="row g-4">
+      <div class="col-md-6 col-lg-4">
+        <div class="sdg-card sdg-2"><h6>SDG 2</h6><p><strong>Zero Hunger</strong> — Redistribute surplus food to people in need.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="sdg-card sdg-12"><h6>SDG 12</h6><p><strong>Responsible Consumption &amp; Production</strong> — Reduce and reuse food waste.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="sdg-card sdg-7"><h6>SDG 7</h6><p><strong>Affordable &amp; Clean Energy</strong> — Convert unavoidable waste into biogas.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="sdg-card sdg-11"><h6>SDG 11</h6><p><strong>Sustainable Cities &amp; Communities</strong> — Support a waste-conscious urban food system.</p></div>
+      </div>
+      <div class="col-md-6 col-lg-4">
+        <div class="sdg-card sdg-17"><h6>SDG 17</h6><p><strong>Partnerships for the Goals</strong> — Connect NGOs, farmers, businesses and biogas partners.</p></div>
+      </div>
+    </div>
+  </div>
+</section>
+
+<section class="cta-band">
+  <div class="container text-center">
+    <h2>Ready to reduce waste and increase impact?</h2>
+    <a href="{{ url_for('login') }}" class="btn btn-light btn-lg mt-3">Login to the Demo Platform</a>
+  </div>
+</section>
+
+<footer class="public-footer">
+  <div class="container d-flex flex-wrap justify-content-between align-items-center">
+    <span><i class="fa-solid fa-leaf"></i> FeastForward — Academic Prototype</span>
+    <span>&copy; {{ current_year }} FeastForward</span>
+  </div>
+</footer>
+
+{% endblock %}

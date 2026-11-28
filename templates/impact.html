@@ -1,0 +1,52 @@
+{% extends "base.html" %}
+{% block title %}Impact – FeastForward{% endblock %}
+{% block page_title %}Environmental Impact{% endblock %}
+{% block content %}
+
+<p class="text-muted mb-4"><i class="fa-solid fa-circle-info"></i> Figures below are <strong>prototype estimates</strong> calculated from sample platform data using simple assumptions, for demonstration purposes only.</p>
+
+<div class="stat-grid">
+  <div class="stat-card"><i class="fa-solid fa-people-carry-box"></i><div><span>Food Redistributed</span><h3>{{ total_redistributed }} kg</h3></div></div>
+  <div class="stat-card"><i class="fa-solid fa-carrot"></i><div><span>Scraps Reused</span><h3>{{ total_scraps_reused }} kg</h3></div></div>
+  <div class="stat-card"><i class="fa-solid fa-recycle"></i><div><span>Waste Recovered</span><h3>{{ total_recovered }} kg</h3></div></div>
+  <div class="stat-card highlight-card"><i class="fa-solid fa-utensils"></i><div><span>Est. Meals Supported</span><h3>{{ estimated_meals }}</h3></div></div>
+  <div class="stat-card highlight-card"><i class="fa-solid fa-bolt"></i><div><span>Est. Biogas Potential</span><h3>{{ estimated_biogas_m3 }} m³</h3></div></div>
+  <div class="stat-card highlight-card"><i class="fa-solid fa-arrow-trend-down"></i><div><span>Est. Waste Reduction</span><h3>{{ reduction_pct }}%</h3></div></div>
+</div>
+
+<div class="row g-4 mt-1">
+  <div class="col-lg-6">
+    <div class="chart-card">
+      <h6>Diverted Waste Breakdown</h6>
+      <canvas id="impactChart" height="240"></canvas>
+    </div>
+  </div>
+  <div class="col-lg-6">
+    <div class="sdg-mini-grid">
+      <div class="sdg-card sdg-2"><h6>SDG 2</h6><p>Zero Hunger</p></div>
+      <div class="sdg-card sdg-12"><h6>SDG 12</h6><p>Responsible Consumption</p></div>
+      <div class="sdg-card sdg-7"><h6>SDG 7</h6><p>Clean Energy</p></div>
+      <div class="sdg-card sdg-11"><h6>SDG 11</h6><p>Sustainable Cities</p></div>
+      <div class="sdg-card sdg-17"><h6>SDG 17</h6><p>Partnerships</p></div>
+    </div>
+  </div>
+</div>
+
+{% endblock %}
+
+{% block scripts %}
+<script>
+const impactCtx = document.getElementById('impactChart');
+new Chart(impactCtx, {
+  type: 'pie',
+  data: {
+    labels: ['Redistributed', 'Reused', 'Recovered'],
+    datasets: [{
+      data: [{{ total_redistributed }}, {{ total_scraps_reused }}, {{ total_recovered }}],
+      backgroundColor: ['#2e7d32', '#66bb6a', '#a5d6a7']
+    }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endblock %}

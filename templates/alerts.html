@@ -1,0 +1,58 @@
+{% extends "base.html" %}
+{% block title %}Smart Alerts – FeastForward{% endblock %}
+{% block page_title %}Smart Alerts{% endblock %}
+{% block content %}
+
+<div class="alert-card alert-card-{{ alert.level }}">
+  <i class="fa-solid fa-bell"></i>
+  <div>
+    <strong>Today's Alert — {{ alert.weekday }}</strong>
+    <p class="mb-0">{{ alert.message }}</p>
+  </div>
+</div>
+
+<p class="text-muted small mt-2 mb-4">
+  <i class="fa-solid fa-circle-info"></i>
+  This is a simple, academic-prototype prediction based on averaging your past waste records by day of week.
+  It is not a certified or highly accurate AI forecasting model.
+</p>
+
+<div class="section-title-row">
+  <h5>Weekday Waste Averages</h5>
+</div>
+<div class="table-responsive mb-4">
+  <table class="table styled-table">
+    <thead><tr><th>Day</th><th>Average Waste (kg)</th><th>Records Used</th></tr></thead>
+    <tbody>
+      {% for b in breakdown %}
+      <tr>
+        <td>{{ b.day }}</td>
+        <td>{{ b.average_kg if b.average_kg is not none else '—' }}</td>
+        <td>{{ b.count }}</td>
+      </tr>
+      {% endfor %}
+    </tbody>
+  </table>
+</div>
+
+<div class="section-title-row">
+  <h5>Notifications</h5>
+  <form method="POST" action="{{ url_for('mark_notifications_read') }}">
+    <button class="btn btn-sm btn-outline-success">Mark all as read</button>
+  </form>
+</div>
+<div class="notification-list">
+  {% for n in notifications %}
+  <div class="notification-item {{ 'unread' if not n.is_read }}">
+    <i class="fa-solid fa-circle-info"></i>
+    <div>
+      <p class="mb-0">{{ n.message }}</p>
+      <small class="text-muted">{{ n.created_at }}</small>
+    </div>
+  </div>
+  {% else %}
+  <p class="text-muted">No notifications yet.</p>
+  {% endfor %}
+</div>
+
+{% endblock %}

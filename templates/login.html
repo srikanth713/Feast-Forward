@@ -1,0 +1,38 @@
+{% extends "base.html" %}
+{% block title %}Login – FeastForward{% endblock %}
+{% block public_content %}
+<div class="login-wrap">
+  <div class="login-card">
+    <a href="{{ url_for('index') }}" class="login-brand"><i class="fa-solid fa-leaf"></i> FeastForward</a>
+    <h3>Welcome back</h3>
+    <p class="text-muted">Log in to manage waste, redistribution and recovery.</p>
+
+    <form method="POST" action="{{ url_for('login') }}">
+      <div class="mb-3">
+        <label class="form-label">Email address</label>
+        <input type="email" class="form-control" name="email" placeholder="you@example.com" required>
+      </div>
+      <div class="mb-3">
+        <label class="form-label">Password</label>
+        <input type="password" class="form-control" name="password" placeholder="••••••••" required>
+      </div>
+      <button type="submit" class="btn btn-success w-100">Login</button>
+    </form>
+
+    <div class="demo-accounts">
+      <p class="demo-title">Demo credentials (prototype only)</p>
+      <table class="table table-sm demo-table">
+        <thead><tr><th>Role</th><th>Email</th><th>Password</th></tr></thead>
+        <tbody>
+          <tr><td>Food Provider</td><td>provider@feastforward.com</td><td>demo123</td></tr>
+          <tr><td>NGO / Volunteer</td><td>ngo@feastforward.com</td><td>demo123</td></tr>
+          <tr><td>Farmer / Shelter</td><td>farmer@feastforward.com</td><td>demo123</td></tr>
+          <tr><td>Collection Partner</td><td>collector@feastforward.com</td><td>demo123</td></tr>
+          <tr><td>Admin</td><td>admin@feastforward.com</td><td>admin123</td></tr>
+        </tbody>
+      </table>
+    </div>
+    <a href="{{ url_for('index') }}" class="back-link"><i class="fa-solid fa-arrow-left"></i> Back to home</a>
+  </div>
+</div>
+{% endblock %}

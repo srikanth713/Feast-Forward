@@ -1,0 +1,33 @@
+{% extends "base.html" %}
+{% block title %}Profile – FeastForward{% endblock %}
+{% block page_title %}Profile{% endblock %}
+{% block content %}
+
+<div class="profile-card">
+  <div class="profile-avatar">{{ (user.name or "U")[0]|upper }}</div>
+  <h5>{{ user.name }}</h5>
+  <span class="role-pill role-{{ user.role }}">{{ user.role|capitalize }}</span>
+
+  <form method="POST" action="{{ url_for('profile') }}" class="mt-4">
+    <div class="mb-3">
+      <label class="form-label">Full Name</label>
+      <input type="text" name="name" class="form-control" value="{{ user.name }}" required>
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Organization</label>
+      <input type="text" name="org_name" class="form-control" value="{{ user.org_name or '' }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Phone</label>
+      <input type="text" name="phone" class="form-control" value="{{ user.phone or '' }}">
+    </div>
+    <div class="mb-3">
+      <label class="form-label">Email</label>
+      <input type="email" class="form-control" value="{{ user.email }}" disabled>
+      <small class="text-muted">Email cannot be changed in this prototype.</small>
+    </div>
+    <button type="submit" class="btn btn-success">Save Changes</button>
+  </form>
+</div>
+
+{% endblock %}

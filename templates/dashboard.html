@@ -1,0 +1,287 @@
+{% extends "base.html" %}
+{% block title %}Dashboard – FeastForward{% endblock %}
+{% block page_title %}Dashboard{% endblock %}
+{% block content %}
+
+{% if role == 'provider' %}
+  {% if alert %}
+  <div class="alert-card alert-card-{{ alert.level }}">
+    <i class="fa-solid fa-bell"></i>
+    <div>
+      <strong>Smart Waste Alert — {{ alert.weekday }}</strong>
+      <p class="mb-0">{{ alert.message }}</p>
+      <small class="text-muted">Prototype estimate based on simple historical averages — not a certified AI model.</small>
+    </div>
+  </div>
+  {% endif %}
+
+  <div class="stat-grid">
+    <div class="stat-card"><i class="fa-solid fa-boxes-stacked"></i><div><span>Today's Surplus</span><h3>{{ stats.todays_surplus }} kg</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-bowl-food"></i><div><span>Edible Food</span><h3>{{ stats.edible_food }} kg</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-carrot"></i><div><span>Reusable Scraps</span><h3>{{ stats.reusable_scraps }} kg</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-trash-can"></i><div><span>Unavoidable Waste</span><h3>{{ stats.unavoidable_waste }} kg</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-people-carry-box"></i><div><span>Food Redistributed</span><h3>{{ stats.food_redistributed }} kg</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-recycle"></i><div><span>Waste Recovered</span><h3>{{ stats.waste_recovered }} kg</h3></div></div>
+    <div class="stat-card highlight-card"><i class="fa-solid fa-arrow-trend-down"></i><div><span>Est. Waste Reduction</span><h3>{{ stats.reduction_pct }}%</h3></div></div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-7">
+      <div class="chart-card">
+        <h6>Waste Trend (last 14 days)</h6>
+        <canvas id="trendChart" height="220"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-5">
+      <div class="chart-card">
+        <h6>Waste by Category</h6>
+        <canvas id="categoryChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h6>Redistributed vs Recovered</h6>
+        <canvas id="redistChart" height="220"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h6>Monthly Waste Reduction (sample)</h6>
+        <canvas id="reductionChart" height="220"></canvas>
+      </div>
+    </div>
+  </div>
+
+{% elif role == 'ngo' %}
+  <div class="section-title-row">
+    <h5>Available Surplus Food</h5>
+    <a href="{{ url_for('surplus') }}" class="btn btn-sm btn-outline-success">View All</a>
+  </div>
+  <div class="row g-3">
+    {% for f in available_food %}
+    <div class="col-md-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-top">
+          <h6>{{ f.food_name }}</h6>
+          <span class="status-badge status-available">{{ f.status }}</span>
+        </div>
+        <p class="mb-1"><i class="fa-solid fa-weight-hanging"></i> {{ f.quantity_kg }} kg &middot; {{ f.food_type }}</p>
+        <p class="mb-1 text-muted small"><i class="fa-solid fa-location-dot"></i> {{ f.pickup_location }}</p>
+        <p class="mb-2 text-muted small"><i class="fa-regular fa-clock"></i> Until {{ f.expiry_time }}</p>
+        <form method="POST" action="{{ url_for('claim_surplus', food_id=f.id) }}">
+          <button class="btn btn-success btn-sm w-100">Claim Food</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No surplus food available right now. Check back soon.</p>
+    {% endfor %}
+  </div>
+
+  <div class="section-title-row mt-4">
+    <h5>My Claimed Listings</h5>
+  </div>
+  <div class="table-responsive">
+    <table class="table styled-table">
+      <thead><tr><th>Food</th><th>Provider</th><th>Qty</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for c in my_claims %}
+        <tr><td>{{ c.food_name }}</td><td>{{ c.provider_name }}</td><td>{{ c.quantity_kg }} kg</td><td><span class="status-badge status-{{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td></tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted">No claims yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% elif role == 'farmer' %}
+  <div class="section-title-row">
+    <h5>Available Reusable Scraps</h5>
+    <a href="{{ url_for('scraps') }}" class="btn btn-sm btn-outline-success">View All</a>
+  </div>
+  <div class="row g-3">
+    {% for s in available_scraps %}
+    <div class="col-md-6 col-lg-4">
+      <div class="listing-card">
+        <div class="listing-top">
+          <h6>{{ s.scrap_type }}</h6>
+          <span class="status-badge status-available">{{ s.status }}</span>
+        </div>
+        <p class="mb-1"><i class="fa-solid fa-weight-hanging"></i> {{ s.quantity_kg }} kg</p>
+        <p class="mb-1 text-muted small"><i class="fa-solid fa-building"></i> {{ s.source }}</p>
+        <p class="mb-2 text-muted small"><i class="fa-solid fa-tag"></i> Suitable for: {{ s.suitable_for }}</p>
+        <form method="POST" action="{{ url_for('claim_scrap', scrap_id=s.id) }}">
+          <button class="btn btn-success btn-sm w-100">Request Scrap</button>
+        </form>
+      </div>
+    </div>
+    {% else %}
+    <p class="text-muted">No reusable scraps available right now.</p>
+    {% endfor %}
+  </div>
+
+  <div class="section-title-row mt-4">
+    <h5>My Requests</h5>
+  </div>
+  <div class="table-responsive">
+    <table class="table styled-table">
+      <thead><tr><th>Scrap</th><th>Provider</th><th>Qty</th><th>Status</th></tr></thead>
+      <tbody>
+        {% for c in my_claims %}
+        <tr><td>{{ c.scrap_type }}</td><td>{{ c.provider_name }}</td><td>{{ c.quantity_kg }} kg</td><td><span class="status-badge status-{{ c.status|lower|replace(' ','-') }}">{{ c.status }}</span></td></tr>
+        {% else %}
+        <tr><td colspan="4" class="text-muted">No requests yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% elif role == 'collector' %}
+  <div class="section-title-row">
+    <h5>Pickup Requests</h5>
+  </div>
+  <div class="table-responsive">
+    <table class="table styled-table">
+      <thead><tr><th>Provider</th><th>Waste Type</th><th>Qty</th><th>Pickup Date</th><th>Status</th><th>Action</th></tr></thead>
+      <tbody>
+        {% for r in requests %}
+        <tr>
+          <td>{{ r.provider_name }}</td>
+          <td>{{ r.waste_type }}</td>
+          <td>{{ r.quantity_kg }} kg</td>
+          <td>{{ r.pickup_date }} {{ r.pickup_time }}</td>
+          <td><span class="status-badge status-{{ r.status|lower }}">{{ r.status }}</span></td>
+          <td>
+            <form method="POST" action="{{ url_for('update_pickup_status', pickup_id=r.id) }}" class="d-flex gap-1">
+              <select name="status" class="form-select form-select-sm">
+                {% for st in ['Requested','Accepted','Scheduled','Collected','Completed'] %}
+                <option value="{{ st }}" {{ 'selected' if r.status==st }}>{{ st }}</option>
+                {% endfor %}
+              </select>
+              <button class="btn btn-sm btn-success">Update</button>
+            </form>
+          </td>
+        </tr>
+        {% else %}
+        <tr><td colspan="6" class="text-muted">No pickup requests yet.</td></tr>
+        {% endfor %}
+      </tbody>
+    </table>
+  </div>
+
+{% else %} {# admin #}
+  <div class="stat-grid">
+    <div class="stat-card"><i class="fa-solid fa-users"></i><div><span>Total Users</span><h3>{{ total_users }}</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-bowl-food"></i><div><span>Food Listings</span><h3>{{ total_food }}</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-carrot"></i><div><span>Scrap Listings</span><h3>{{ total_scraps }}</h3></div></div>
+    <div class="stat-card"><i class="fa-solid fa-truck"></i><div><span>Pickup Requests</span><h3>{{ total_pickups }}</h3></div></div>
+    <div class="stat-card highlight-card"><i class="fa-solid fa-trash-can"></i><div><span>Total Waste Logged</span><h3>{{ total_waste_kg }} kg</h3></div></div>
+  </div>
+
+  <div class="row g-4 mt-1">
+    <div class="col-lg-6">
+      <div class="chart-card">
+        <h6>Users by Role</h6>
+        <canvas id="usersRoleChart" height="220"></canvas>
+      </div>
+    </div>
+    <div class="col-lg-6">
+      <div class="table-card">
+        <h6>Recently Registered Users</h6>
+        <table class="table styled-table">
+          <thead><tr><th>Name</th><th>Role</th><th>Email</th></tr></thead>
+          <tbody>
+            {% for u in recent_users %}
+            <tr><td>{{ u.name }}</td><td><span class="role-pill role-{{ u.role }}">{{ u.role }}</span></td><td>{{ u.email }}</td></tr>
+            {% endfor %}
+          </tbody>
+        </table>
+      </div>
+    </div>
+  </div>
+{% endif %}
+
+{% endblock %}
+
+{% block scripts %}
+{% if role == 'provider' %}
+<script>
+const trendCtx = document.getElementById('trendChart');
+new Chart(trendCtx, {
+  type: 'line',
+  data: {
+    labels: {{ trend_labels|tojson }},
+    datasets: [{
+      label: 'Waste (kg)',
+      data: {{ trend_values|tojson }},
+      borderColor: '#2e7d32',
+      backgroundColor: 'rgba(46,125,50,0.12)',
+      tension: 0.35,
+      fill: true,
+      pointRadius: 3
+    }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+const catCtx = document.getElementById('categoryChart');
+new Chart(catCtx, {
+  type: 'doughnut',
+  data: {
+    labels: {{ category_labels|tojson }},
+    datasets: [{
+      data: {{ category_values|tojson }},
+      backgroundColor: ['#2e7d32', '#66bb6a', '#a5d6a7', '#c8e6c9', '#1b5e20']
+    }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+
+const redistCtx = document.getElementById('redistChart');
+new Chart(redistCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Redistributed', 'Recovered'],
+    datasets: [{
+      label: 'kg',
+      data: [{{ stats.food_redistributed }}, {{ stats.waste_recovered }}],
+      backgroundColor: ['#2e7d32', '#81c784']
+    }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true } } }
+});
+
+const reductionCtx = document.getElementById('reductionChart');
+new Chart(reductionCtx, {
+  type: 'bar',
+  data: {
+    labels: ['Wk 1','Wk 2','Wk 3','Wk 4'],
+    datasets: [{
+      label: 'Reduction %',
+      data: [4, 7, {{ stats.reduction_pct }}, 12],
+      backgroundColor: '#43a047'
+    }]
+  },
+  options: { plugins: { legend: { display: false } }, scales: { y: { beginAtZero: true, max: 100 } } }
+});
+</script>
+{% elif role == 'admin' %}
+<script>
+const usersCtx = document.getElementById('usersRoleChart');
+new Chart(usersCtx, {
+  type: 'pie',
+  data: {
+    labels: [{% for r in users_by_role %}"{{ r.role }}",{% endfor %}],
+    datasets: [{
+      data: [{% for r in users_by_role %}{{ r.c }},{% endfor %}],
+      backgroundColor: ['#2e7d32', '#66bb6a', '#a5d6a7', '#ffb74d', '#e57373']
+    }]
+  },
+  options: { plugins: { legend: { position: 'bottom' } } }
+});
+</script>
+{% endif %}
+{% endblock %}
